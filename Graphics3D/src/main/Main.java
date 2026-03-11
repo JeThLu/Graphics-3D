@@ -2,7 +2,9 @@ package main;
 
 import graphics3D.Window;
 import graphics3D.Scene;
-import graphics3D.Renderer;
+import graphics3D.Camera;
+import graphics3D.Debuger;
+
 import java.util.List;
 
 /*
@@ -14,17 +16,21 @@ public class Main {
 		Window window = new Window(); // Create a new window
 		Timer timer = new Timer(); // Create a new timer
 		Scene scene = new Scene(); // Create a new scene.
+		Camera camera = new Camera(); // Create a new camera
 		Cube cube = new Cube(); // Create a new cube.
 		boolean gameRunning = true; // this is useless, but it may have a point in the future.
 		
-		scene.add(cube); // add the cube to the scene.
+		scene.addObject(cube); // add the cube to the scene.
+		scene.addCamera(camera);
 		scene.initialize(); // Initialize all the objects within the scene
 		
 		// While loop to update the screen each frame.
 		while (gameRunning) {
 			timer.updateDeltaTime(); // update the timer to the current frame.
 			scene.forward(); // update all the objects within the scene
-			projectedPoints = Renderer.projectObjects(scene.getObjects(), window.screen.getWidth(), window.screen.getHeight()); // Render all the triangles within the scene and store it.
+			camera.setPixelWidth(window.screen.getWidth()); // Set the pixel width of the camera to be the same as the width of the screen.
+			camera.setPixelHeight(window.screen.getHeight()); // Set the pixel height of the camera to be the same as the height of the screen.
+			projectedPoints = camera.projectObjects(scene.getObjects()); // Get the projected points of the scene.
 			window.screen.drawObjects(projectedPoints); // Draw all the rendered triangles.
 		}
 	}
